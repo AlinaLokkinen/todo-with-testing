@@ -1,75 +1,74 @@
-# React + TypeScript + Vite
+# Todo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple todo application built with React, TypeScript, Vite, and Tailwind CSS, with tests done using Playwright. Built as a project to practice TypeScript and Playwright.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- View a dashboard with tasks due today.
+- View the full task list.
+- Mark a task as complete or incomplete.
+- Navigate between the dashboard and task list.
 
-## React Compiler
+Tasks are currently provided by a static data file. Completion changes are kept in React state and are not saved after the page is refreshed. The calendar component exists, but its route is not currently enabled, nor are there any features inside the component yet.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Getting started
 
-## Expanding the ESLint configuration
+### Requirements
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Node.js
+- npm
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Install dependencies
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Start the development server
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```sh
+npm run dev
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Open the local URL printed by Vite, usually `http://localhost:5173`.
 
+## Running the Playwright tests
+
+Install the Playwright browsers once:
+
+```sh
+npx playwright install
+```
+
+The Playwright configuration runs tests in Chromium, Firefox, and WebKit. It expects the application to be available at `http://localhost:5173`, so start the development server in one terminal:
+
+```sh
+npm run dev
+```
+
+Then run the tests from another terminal:
+
+```sh
+npx playwright test
+```
+
+To run tests in a specific browser project, for example Firefox:
+
+```sh
+npx playwright test --project=firefox
+```
+
+## Project structure
+
+```text
+src/
+  components/       React UI components
+  types/            TypeScript types
+  App.tsx           Application routes and shared task state
+  Tasks.tsx         Initial sample task data
+  main.tsx          Application entry point
+tests/
+                    Playwright browser tests
+playwright.config.ts
+                    Playwright browser and test configuration
 ```
