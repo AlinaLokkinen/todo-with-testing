@@ -27,7 +27,7 @@ function App() {
         <button onClick={() => setToggleNav(!toggleNav)}>
           <img
             src={burgerBar}
-            alt="Avaa tai sulje navigaatio"
+            alt="Navigaatio"
             className="h-5 mt-10"
           />
         </button>

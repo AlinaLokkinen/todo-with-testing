@@ -13,15 +13,15 @@ const Dashboard = ({ taskList, onToggleCompleted }: DashboardProps) => {
   const compareToday = date.reverse().join("-");
   const today = date.reverse().join(".");
   const days = [
+    "Sunday",
     "Monday",
     "Tuesday",
     "Wednesday",
     "Thursday",
     "Friday",
-    "Saturday",
-    "Sunday",
+    "Saturday"
   ];
-  const i = now.getDay() - 1;
+  const dayOfWeek = days[now.getDay()]
   taskList.map((t) => console.log("deadline:", typeof t.deadline));
 
   const todaysTasks: Task[] = taskList.filter(
@@ -33,7 +33,7 @@ const Dashboard = ({ taskList, onToggleCompleted }: DashboardProps) => {
       <div className="flex flex-col items-center">
         <h1 className="text-4xl">Welcome!</h1>
         <p className="text-xs mt-2">
-          {days[i]}, {today}
+          {dayOfWeek}, {today}
         </p>
       </div>
       <div>
