@@ -1,0 +1,64 @@
+import type { Task } from "../types/Task";
+import TaskItem from "./TaskItem";
+import { Link } from "react-router";
+
+type DashboardProps = {
+  taskList: Task[];
+  onToggleCompleted: (id: number) => void;
+};
+
+const Dashboard = ({ taskList, onToggleCompleted }: DashboardProps) => {
+  const now = new Date();
+  const date = [now.getDate(), String(now.getMonth() + 1), now.getFullYear()];
+  const compareToday = date.reverse().join("-");
+  const today = date.reverse().join(".");
+  const days = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+  ];
+  const i = now.getDay() - 1;
+  taskList.map((t) => console.log("deadline:", typeof t.deadline));
+
+  const todaysTasks: Task[] = taskList.filter(
+    (t) => t.deadline == compareToday && t.completed == false,
+  );
+
+  return (
+    <div className="mt-10">
+      <div className="flex flex-col items-center">
+        <h1 className="text-4xl">Welcome!</h1>
+        <p className="text-xs mt-2">
+          {days[i]}, {today}
+        </p>
+      </div>
+      <div>
+        {todaysTasks.length > 0 ? (
+          <div className="mt-20 font-medium flex flex-col gap-4">
+            <h3 className="text-sm">Today ({todaysTasks.length})</h3>
+            <div className="flex flex-col gap-4 text-xs">
+              {todaysTasks.map((t) => (
+                <TaskItem
+                  onToggleCompleted={onToggleCompleted}
+                  task={t}
+                  key={t.id}
+                />
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="mt-20">No tasks due today!</p>
+        )}
+      </div>
+      <div className="text-xs mt-3">
+        <Link to={"/tasks"}>See all</Link>
+      </div>
+    </div>
+  );
+};
+
+export default Dashboard;
