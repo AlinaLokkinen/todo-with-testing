@@ -13,7 +13,7 @@ function App() {
 
   const [taskList, setTaskList] = useState<Task[]>(tasks);
 
-  const toggleCompleted = (id: number) => {
+  const toggleCompleted = (id: string) => {
     setTaskList((currentTasks) =>
       currentTasks.map((task) =>
         task.id === id ? { ...task, completed: !task.completed } : task,

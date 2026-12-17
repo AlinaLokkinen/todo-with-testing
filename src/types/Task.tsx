@@ -1,7 +1,7 @@
 export type Task = {
-        id: number;
-        title: string;
-        desc: string;
+        id: string;
+        title: string | null;
+        desc: string | null;
         completed: boolean;
         deadline: string;
     }

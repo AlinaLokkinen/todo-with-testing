@@ -19,9 +19,9 @@ const ToggleCompletedButton = ({
         onClick={onToggle}
       >
         {task.completed == true ? (
-          <img src={done} alt="Valmis" className="w-5 h-5 object-contain" />
+          <img src={done} alt="Valmis" className="w-5 h-5 object-contain" data-testid={task.id}/>
         ) : (
-          <img src={wip} alt="Kesken" className="w-5 h-5 object-contain" />
+          <img src={wip} alt="Kesken" className="w-5 h-5 object-contain" data-testid={task.id}/>
         )}
       </button>
     </div>

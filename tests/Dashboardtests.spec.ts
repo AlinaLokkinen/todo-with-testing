@@ -76,15 +76,18 @@ test("Task has toggleCompletedButton", async ({ page }) => {
 test("`List design disappears if the task is marked as done`", async ({
   page,
 }) => {
+  await page.clock.install({
+    time: new Date(2026, 11, 16, 12),
+  });
   await page.goto("http://localhost:5173");
   await page.getByAltText("Kesken").click();
   await expect(page.getByText("No tasks due today!")).toBeVisible();
 });
 
 test("See all button redirects to /tasks", async ({ page }) => {
-    await page.goto('http://localhost:5173');
-    await page.getByRole('link', {name: 'See all'}).click();
+  await page.goto("http://localhost:5173");
+  await page.getByRole("link", { name: "See all" }).click();
 
-    await page.waitForURL('**/tasks');
-    await expect(page.getByRole('heading', {name: 'Tasks'})).toBeVisible()
+  await page.waitForURL("**/tasks");
+  await expect(page.getByRole("heading", { name: "Tasks" })).toBeVisible();
 });

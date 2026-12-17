@@ -4,7 +4,7 @@ import ToggleCompletedButton from "./ToggleCompletedButton";
 
 type TaskItemProps = {
   task: Task;
-  onToggleCompleted: (id: number) => void;
+  onToggleCompleted: (id: string) => void;
 };
 
 const TaskItem = ({ task, onToggleCompleted }: TaskItemProps) => {
@@ -28,22 +28,22 @@ const TaskItem = ({ task, onToggleCompleted }: TaskItemProps) => {
         {showFullTask ? (
           <div>
             <div className="min-w-0 pr-3 flex flex-col ">
-              <p className="text-sm truncate">{task.title}</p>
-              <p className="text-xs my-3">{task.desc}</p>
+              <p className="text-sm">{task.title}</p>
               {today.join("-") > task.deadline ? (
-                <p className="text-red-600">{reverseDeadline}</p>
+                <p className="text-red-600 text-xs">{reverseDeadline}</p>
               ) : (
-                <p className="">{reverseDeadline}</p>
+                <p className="text-xs">{reverseDeadline}</p>
               )}
+              <p className="text-xs my-3">{task.desc}</p>
             </div>
           </div>
         ) : (
           <div className="min-w-0 pr-3 flex flex-col ">
             <p className="text-sm truncate">{task.title}</p>
             {today.join("-") > task.deadline ? (
-              <p className="text-red-600">{reverseDeadline}</p>
+              <p className="text-red-600 text-xs">{reverseDeadline}</p>
             ) : (
-              <p className="">{reverseDeadline}</p>
+              <p className="text-xs">{reverseDeadline}</p>
             )}
           </div>
         )}

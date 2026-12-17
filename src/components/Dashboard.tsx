@@ -4,7 +4,7 @@ import { Link } from "react-router";
 
 type DashboardProps = {
   taskList: Task[];
-  onToggleCompleted: (id: number) => void;
+  onToggleCompleted: (id: string) => void;
 };
 
 const Dashboard = ({ taskList, onToggleCompleted }: DashboardProps) => {
