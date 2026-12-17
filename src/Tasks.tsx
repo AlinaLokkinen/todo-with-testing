@@ -25,7 +25,7 @@ const tasks: Task[] = [
     {
       id: 4,
       title: "Make sure old tasks' deadlines are shown as red",
-      desc: "Apparently this needs to be done manually",
+      desc: "So user knows they are late!",
       completed: true,
       deadline: "2026-12-02",
     },
